@@ -72,8 +72,8 @@ const ExperienceCard = ({ experience, lang }) => (
 );
 
 const resumes = [
-  { file: '/Resume_Perrier_Romain.pdf', label: { fr: 'CV français', en: 'French resume' } },
-  { file: '/Resume_Perrier_Romain_EN.pdf', label: { fr: 'CV anglais', en: 'English resume' } },
+  { file: 'https://drive.google.com/file/d/15tO0_ome1ZgFio1gl4IQVc-o5vCUmTBw/view?usp=drive_link', label: { fr: 'CV français', en: 'French resume' } },
+  { file: 'https://drive.google.com/file/d/1rBCBaiblcS-bsbBPmLYPGkbVfQxjVLyw/view?usp=drive_link', label: { fr: 'CV anglais', en: 'English resume' } },
 ];
 
 const ResumeButton = ({ label, file }) => {

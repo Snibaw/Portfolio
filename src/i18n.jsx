@@ -75,7 +75,6 @@ export const ui = {
     sub: { fr: 'Mes études et emplois', en: 'My studies and jobs' },
     title: { fr: 'Mon parcours', en: 'My journey' },
     resume: { fr: 'Mon CV', en: 'My resume' },
-    resumeFile: { fr: '/Resume_Perrier_Romain.pdf', en: '/Resume_Perrier_Romain_EN.pdf' },
   },
   contact: {
     sub: { fr: 'Me contacter', en: 'Get in touch' },
