@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   VerticalTimeline,
   VerticalTimelineElement,
@@ -44,7 +45,7 @@ const ExperienceCard = ({ experience, lang }) => (
         {tr(experience.title, lang)}
       </h3>
       <p
-        className="text-taupe text-[22px] font-semibold font-overcameBold tracking-[1px]"
+        className="text-taupe text-[18px] font-semibold font-poppins"
         style={{ margin: 0 }}>
         {tr(experience.company_name, lang)}
       </p>
@@ -60,6 +61,35 @@ const ExperienceCard = ({ experience, lang }) => (
     </div>
   </VerticalTimelineElement>
 );
+
+const resumes = [
+  { file: '/Resume_Perrier_Romain.pdf', label: { fr: 'CV français', en: 'French resume' } },
+  { file: '/Resume_Perrier_Romain_EN.pdf', label: { fr: 'CV anglais', en: 'English resume' } },
+];
+
+const ResumeButton = ({ label, file }) => {
+  const [hover, setHover] = useState(false);
+  return (
+    <button
+      className="live-demo flex justify-between 
+      sm:text-[18px] text-[14px] text-timberWolf 
+      font-bold font-beckman items-center py-5 pl-3 pr-3 
+      whitespace-nowrap gap-2 sm:h-[58px] h-[46px] rounded-[10px] bg-jetLight 
+      sm:mt-[22px] mt-[16px] hover:bg-battleGray 
+      hover:text-eerieBlack transition duration-[0.2s] 
+      ease-in-out"
+      onClick={() => window.open(file, '_blank')}
+      onMouseOver={() => setHover(true)}
+      onMouseOut={() => setHover(false)}>
+      {label}
+      <img
+        src={hover ? downloadHover : download}
+        alt="download"
+        className="sm:w-[26px] sm:h-[26px] w-[23px] h-[23px] object-contain"
+      />
+    </button>
+  );
+};
 
 const Experience = () => {
   const { lang } = useLang();
@@ -102,39 +132,11 @@ const Experience = () => {
                 />
               </div>
             }>
-            <button
-              className="live-demo flex justify-between 
-              sm:text-[18px] text-[14px] text-timberWolf 
-              font-bold font-beckman items-center py-5 pl-3 pr-3 
-              whitespace-nowrap gap-1 sm:w-[148px] sm:h-[58px] 
-              w-[125px] h-[46px] rounded-[10px] bg-jetLight 
-              sm:mt-[22px] mt-[16px] hover:bg-battleGray 
-              hover:text-eerieBlack transition duration-[0.2s] 
-              ease-in-out"
-              onClick={() =>
-                window.open(
-                  tr(ui.experience.resumeFile, lang),
-                  '_blank'
-                )
-              }
-              onMouseOver={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', downloadHover);
-              }}
-              onMouseOut={() => {
-                document
-                  .querySelector('.download-btn')
-                  .setAttribute('src', download);
-              }}>
-              {tr(ui.experience.resume, lang)}
-              <img
-                src={download}
-                alt="download"
-                className="download-btn sm:w-[26px] sm:h-[26px] 
-                w-[23px] h-[23px] object-contain"
-              />
-            </button>
+            <div className="flex flex-wrap justify-center gap-4">
+              {resumes.map((r) => (
+                <ResumeButton key={r.file} label={tr(r.label, lang)} file={r.file} />
+              ))}
+            </div>
           </VerticalTimelineElement>
         </VerticalTimeline>
       </div>
