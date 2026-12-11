@@ -12,6 +12,15 @@ import { download, downloadHover, resume } from '../assets';
 import { textVariant } from '../utils/motion';
 import { useLang, tr, ui } from '../i18n';
 
+// The place-name font draws accents and punctuation as a circle: keep letters, digits and spaces only.
+const cleanPlace = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 const ExperienceCard = ({ experience, lang }) => (
   <VerticalTimelineElement
     contentStyle={{
@@ -45,9 +54,9 @@ const ExperienceCard = ({ experience, lang }) => (
         {tr(experience.title, lang)}
       </h3>
       <p
-        className="text-taupe text-[18px] font-semibold font-poppins"
+        className="text-taupe text-[22px] font-semibold font-overcameBold tracking-[1px]"
         style={{ margin: 0 }}>
-        {tr(experience.company_name, lang)}
+        {cleanPlace(tr(experience.company_name, lang))}
       </p>
       {experience.points && (
         <ul className="mt-3 ml-5 list-disc space-y-1">
