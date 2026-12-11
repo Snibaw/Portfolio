@@ -5,6 +5,7 @@ import { styles } from '../styles';
 import { github, pineapple, pineappleHover } from '../assets';
 import { projects } from '../constants';
 import { fadeIn, textVariant, staggerContainer } from '../utils/motion';
+import { useLang, tr, ui } from '../i18n';
 
 const ProjectCard = ({
   id,
@@ -17,6 +18,7 @@ const ProjectCard = ({
   active,
   handleClick,
 }) => {
+  const { lang } = useLang();
   return (
     <motion.div
       variants={fadeIn('right', 'spring', index * 0.5, 0.75)}
@@ -73,7 +75,7 @@ const ProjectCard = ({
               className="text-silver sm:text-[14px] text-[12px] 
               max-w-3xl sm:leading-[24px] leading-[18px]
               font-poppins tracking-[1px]">
-              {description}
+              {tr(description, lang)}
             </p>
             <button
               className="live-demo flex justify-between 
@@ -84,7 +86,7 @@ const ProjectCard = ({
               sm:mt-[22px] mt-[16px] hover:bg-battleGray 
               hover:text-eerieBlack transition duration-[0.2s] 
               ease-in-out"
-              onClick={() => window.open(demo, '_blank')}
+              onClick={() => window.open(demo || repo, '_blank')}
               onMouseOver={() => {
                 document
                   .querySelector('.btn-icon')
@@ -101,7 +103,7 @@ const ProjectCard = ({
                 className="btn-icon sm:w-[34px] sm:h-[34px] 
                   w-[30px] h-[30px] object-contain"
               />
-              LIVE DEMO
+              {demo ? tr(ui.projects.play, lang) : tr(ui.projects.code, lang)}
             </button>
           </div>
         </>
@@ -111,23 +113,21 @@ const ProjectCard = ({
 };
 
 const Projects = () => {
-  const [active, setActive] = useState('project-2');
+  const [active, setActive] = useState('project-1');
+  const { lang } = useLang();
 
   return (
     <div className="-mt-[6rem]">
       <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} `}>Le travail que j'ai réalisé</p>
-        <h2 className={`${styles.sectionHeadTextLight}`}>Mes Projets</h2>
+        <p className={`${styles.sectionSubText} `}>{tr(ui.projects.sub, lang)}</p>
+        <h2 className={`${styles.sectionHeadTextLight}`}>{tr(ui.projects.title, lang)}</h2>
       </motion.div>
 
       <div className="w-full flex">
         <motion.p
           variants={fadeIn('', '', 0.1, 1)}
           className="mt-4 text-taupe text-[18px] max-w-3xl leading-[30px]">
-            Ces projets démontrent mon expertise avec des exemples pratiques de
-            de mon travail. Pour chaque onglet, vous pouvez retrouver de brèves descriptions et des liens vers 
-            des démonstrations en direct. Ils démontrent ma capacité à relever des
-            défis complexes et à m'adapter à diverses technologies.
+          {tr(ui.projects.intro, lang)}
         </motion.p>
       </div>
 

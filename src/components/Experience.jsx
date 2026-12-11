@@ -9,8 +9,9 @@ import { experiences } from '../constants';
 import { SectionWrapper } from '../hoc';
 import { download, downloadHover, resume } from '../assets';
 import { textVariant } from '../utils/motion';
+import { useLang, tr, ui } from '../i18n';
 
-const ExperienceCard = ({ experience }) => (
+const ExperienceCard = ({ experience, lang }) => (
   <VerticalTimelineElement
     contentStyle={{
       background: '#eaeaec',
@@ -24,7 +25,7 @@ const ExperienceCard = ({ experience }) => (
     date={
       <div>
         <h3 className="text-dim text-[18px] font-bold font-beckman">
-          {experience.date}
+          {tr(experience.date, lang)}
         </h3>
       </div>
     }
@@ -33,41 +34,50 @@ const ExperienceCard = ({ experience }) => (
       <div className="flex justify-center items-center w-full h-full">
         <img
           src={experience.icon}
-          alt={experience.company_name}
+          alt={tr(experience.company_name, lang)}
           className="w-[60%] h-[60%] object-contain"
         />
       </div>
     }>
     <div>
       <h3 className="text-jetLight text-[24px] font-bold font-beckman tracking-[2px]">
-        {experience.title}
+        {tr(experience.title, lang)}
       </h3>
       <p
         className="text-taupe text-[22px] font-semibold font-overcameBold tracking-[1px]"
         style={{ margin: 0 }}>
-        {experience.company_name}
+        {tr(experience.company_name, lang)}
       </p>
+      {experience.points && (
+        <ul className="mt-3 ml-5 list-disc space-y-1">
+          {tr(experience.points, lang).map((point, i) => (
+            <li key={i} className="text-[15px] leading-[22px] text-jetLight">
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </VerticalTimelineElement>
 );
 
 const Experience = () => {
+  const { lang } = useLang();
   return (
     <>
       <motion.div variants={textVariant()}>
         <p className={`${styles.sectionSubText} sm:pl-16 pl-[2rem]`}>
-            Mes études et emplois
-          
+            {tr(ui.experience.sub, lang)}
         </p>
         <h2 className={`${styles.sectionHeadText} sm:pl-16 pl-[2rem]`}>
-            Mon expérience
+            {tr(ui.experience.title, lang)}
         </h2>
       </motion.div>
 
       <div className="mt-20 flex flex-col">
         <VerticalTimeline className="vertical-timeline-custom-line">
           {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
+            <ExperienceCard key={index} experience={experience} lang={lang} />
           ))}
           <VerticalTimelineElement
             contentStyle={{
@@ -103,7 +113,7 @@ const Experience = () => {
               ease-in-out"
               onClick={() =>
                 window.open(
-                  '/Resume_Perrier_Romain.pdf', //paste the link to your resume here
+                  tr(ui.experience.resumeFile, lang),
                   '_blank'
                 )
               }
@@ -117,7 +127,7 @@ const Experience = () => {
                   .querySelector('.download-btn')
                   .setAttribute('src', download);
               }}>
-              Mon CV :
+              {tr(ui.experience.resume, lang)}
               <img
                 src={download}
                 alt="download"

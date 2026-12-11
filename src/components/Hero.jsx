@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { styles } from '../styles';
 import { navLinks } from '../constants';
 import { shaq, bwmap, worldmap } from '../assets';
+import { useLang, tr, ui } from '../i18n';
 
 const Hero = () => {
+  const { lang } = useLang();
   return (
     <>
       <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
@@ -37,7 +39,7 @@ const Hero = () => {
           <div>
             <h1
               className={`${styles.heroHeadText} text-eerieBlack font-poppins uppercase`}>
-              Bonjour, je suis{' '}
+              {tr(ui.hero.hello, lang)}{' '}
               <span
                 className="sm:text-battleGray sm:text-[90px] 
                 text-eerieBlack text-[50px] font-mova
@@ -46,7 +48,7 @@ const Hero = () => {
               </span>
             </h1>
             <p className={`${styles.heroSubText} mt-2 text-eerieBlack`}>
-              Un jeune diplômé en ingénierie, passionné d'informatique.
+              {tr(ui.hero.subtitle, lang)}
             </p>
           </div>
           <div

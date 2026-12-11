@@ -3,10 +3,29 @@ import { Link } from 'react-router-dom';
 import { styles } from '../styles';
 import { navLinks } from '../constants';
 import { close, menu, logo, logotext } from '../assets';
+import { useLang, tr } from '../i18n';
+
+const LangSwitch = ({ lang, setLang, className = '' }) => (
+  <div className={`flex items-center gap-2 font-mova uppercase tracking-[2px] text-[18px] ${className}`}>
+    {['fr', 'en'].map((l, i) => (
+      <React.Fragment key={l}>
+        {i > 0 && <span className="text-taupe">/</span>}
+        <button
+          type="button"
+          onClick={() => setLang(l)}
+          aria-label={l === 'fr' ? 'Français' : 'English'}
+          className={`${lang === l ? 'text-french font-bold' : 'text-eerieBlack'} hover:text-taupe cursor-pointer`}>
+          {l}
+        </button>
+      </React.Fragment>
+    ))}
+  </div>
+);
 
 const Navbar = () => {
   const [active, setActive] = useState('');
   const [toggle, setToggle] = useState(false);
+  const { lang, setLang } = useLang();
 
   return (
     <nav
@@ -30,18 +49,21 @@ const Navbar = () => {
           />
           
         </Link>
-        <ul className="list-none hidden sm:flex flex-row gap-14 mt-2">
+        <ul className="list-none hidden sm:flex flex-row items-center gap-14 mt-2">
           {navLinks.map((nav) => (
             <li
               key={nav.id}
               className={`${
-                active === nav.title ? 'text-french' : 'text-eerieBlack'
+                active === nav.id ? 'text-french' : 'text-eerieBlack'
               } hover:text-taupe text-[21px] font-medium font-mova 
                 uppercase tracking-[3px] cursor-pointer nav-links`}
-              onClick={() => setActive(nav.title)}>
-              <a href={`#${nav.id}`}>{nav.title}</a>
+              onClick={() => setActive(nav.id)}>
+              <a href={`#${nav.id}`}>{tr(nav.title, lang)}</a>
             </li>
           ))}
+          <li>
+            <LangSwitch lang={lang} setLang={setLang} />
+          </li>
         </ul>
 
         {/* mobile */}
@@ -68,25 +90,29 @@ const Navbar = () => {
                     id={nav.id}
                     key={nav.id}
                     className={`${
-                      active === nav.title ? 'text-french' : 'text-eerieBlack'
+                      active === nav.id ? 'text-french' : 'text-eerieBlack'
                     } text-[88px] font-bold font-arenq 
                       uppercase tracking-[1px] cursor-pointer`}
                     onClick={() => {
                       setToggle(!toggle);
-                      setActive(nav.title);
+                      setActive(nav.id);
                     }}>
-                    <a href={`#${nav.id}`}>{nav.title}</a>
+                    <a href={`#${nav.id}`}>{tr(nav.title, lang)}</a>
                   </li>
                 ))}
               </ul>
+              <LangSwitch lang={lang} setLang={setLang} className="mt-10 text-[28px]" />
             </div>
           ) : (
+            <>
+            <LangSwitch lang={lang} setLang={setLang} className="mr-6" />
             <img
               src={menu}
               alt="menu"
               className="w-[34px] h-[34px] object-contain cursor-pointer"
               onClick={() => setToggle(!toggle)}
             />
+            </>
           )}
         </div>
       </div>

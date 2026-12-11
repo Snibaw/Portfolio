@@ -5,8 +5,10 @@ import { styles } from '../styles';
 import { SectionWrapper } from '../hoc';
 import { slideIn } from '../utils/motion';
 import { send, sendHover } from '../assets';
+import { useLang, tr, ui } from '../i18n';
 
 const Contact = () => {
+  const { lang } = useLang();
   const formRef = useRef();
   const [form, setForm] = useState({
     name: '',
@@ -43,7 +45,7 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert('Merci, je vous recontacterai au plus vite.');
+          alert(tr(ui.contact.success, lang));
 
           setForm({
             name: '',
@@ -54,7 +56,7 @@ const Contact = () => {
         (error) => {
           setLoading(false);
           console.log(error);
-          alert('ERREUR, contactez r.perrier.pro@gmail.com.');
+          alert(tr(ui.contact.error, lang));
         }
       );
   };
@@ -66,21 +68,21 @@ const Contact = () => {
       <motion.div
         variants={slideIn('left', 'tween', 0.2, 1)}
         className="flex-[0.75] bg-jet p-8 rounded-2xl">
-        <p className={styles.sectionSubText}>Me contacter</p>
-        <h3 className={styles.sectionHeadTextLight}>Contact</h3>
+        <p className={styles.sectionSubText}>{tr(ui.contact.sub, lang)}</p>
+        <h3 className={styles.sectionHeadTextLight}>{tr(ui.contact.title, lang)}</h3>
 
         <form
           ref={formRef}
           onSubmit={handleSubmit}
           className="mt-10 flex flex-col gap-6 font-poppins">
           <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">Votre nom</span>
+            <span className="text-timberWolf font-medium mb-4">{tr(ui.contact.name, lang)}</span>
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
-              placeholder="Quel est votre nom ?"
+              placeholder={tr(ui.contact.namePh, lang)}
               className="bg-eerieBlack py-4 px-6
               placeholder:text-taupe
               text-timberWolf rounded-lg outline-none
@@ -88,13 +90,13 @@ const Contact = () => {
             />
           </label>
           <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">Votre mail</span>
+            <span className="text-timberWolf font-medium mb-4">{tr(ui.contact.email, lang)}</span>
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="Quel est votre mail?"
+              placeholder={tr(ui.contact.emailPh, lang)}
               className="bg-eerieBlack py-4 px-6
               placeholder:text-taupe
               text-timberWolf rounded-lg outline-none
@@ -103,14 +105,14 @@ const Contact = () => {
           </label>
           <label className="flex flex-col">
             <span className="text-timberWolf font-medium mb-4">
-              Votre message
+              {tr(ui.contact.message, lang)}
             </span>
             <textarea
               rows="7"
               name="message"
               value={form.message}
               onChange={handleChange}
-              placeholder="Un message à me transmettre ?"
+              placeholder={tr(ui.contact.messagePh, lang)}
               className="bg-eerieBlack py-4 px-6
               placeholder:text-taupe
               text-timberWolf rounded-lg outline-none
@@ -135,7 +137,7 @@ const Contact = () => {
             onMouseOut={() => {
               document.querySelector('.contact-btn').setAttribute('src', send);
             }}>
-            {loading ? 'Sending' : 'Send'}
+            {loading ? tr(ui.contact.sending, lang) : tr(ui.contact.send, lang)}
             <img
               src={send}
               alt="send"
